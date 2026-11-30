@@ -12,7 +12,12 @@ space :
 unindented_statement:
     (if_statement | var_assignment | var_operation)
     (next+ unindented_statement)?
+    | comment unindented_statement?
     ;
+
+comment:
+    '#' [^\n\t]*? '\n'
+    | '```' .*? '```';
     
 var_assignment:
     VARIABLE space* '=' space* (equation | type)
