@@ -39,6 +39,15 @@ elif_statement:
 else_statement:
     'else' space* ':' '\r'?'\n' indented_statement;
 
+while_statement:
+    'while' space* equality space* ':' '\r'? '\n' indented_statement;
+
+for_statement:
+    'for' space* VARIABLE space* (VARIABLE | range_statement) ':' '\r'? '\n' indented_statement;
+
+range_statement:
+    'range(' (space* (number|VARIABLE) space* ',')? space* (number|VARIABLE) space* (',' space* (number|VARIABLE) space*)? ')';
+
 indented_statement:
     '\t' var_assignment (next+ indented_statement)?
     | '\t' var_operation (next+ indented_statement)?
