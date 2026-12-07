@@ -11,12 +11,11 @@ space :
 
 unindented_statement:
     (if_statement | var_assignment | var_operation)
-    (next+ unindented_statement)?
-    | comment unindented_statement?
+    ((comment? next)+ comment? unindented_statement)?
     ;
 
 comment:
-    '#' [^\n\t]*? '\n'
+    '#' [^\n]*? '\n'
     | '```' .*? '```';
     
 var_assignment:
@@ -49,8 +48,8 @@ range_statement:
     'range(' (space* (number|VARIABLE) space* ',')? space* (number|VARIABLE) space* (',' space* (number|VARIABLE) space*)? ')';
 
 indented_statement:
-    '\t' var_assignment (next+ indented_statement)?
-    | '\t' var_operation (next+ indented_statement)?
+    '\t' var_assignment comment+ ((next comment?)+ indented_statement)?
+    | '\t' var_operation comment+ ((next comment?)+ indented_statement)?
     ;
 
 type: 
