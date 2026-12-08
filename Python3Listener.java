@@ -17,35 +17,15 @@ public interface Python3Listener extends ParseTreeListener {
 	 */
 	void exitStart(Python3Parser.StartContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link Python3Parser#next}.
+	 * Enter a parse tree produced by {@link Python3Parser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterNext(Python3Parser.NextContext ctx);
+	void enterStatement(Python3Parser.StatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link Python3Parser#next}.
+	 * Exit a parse tree produced by {@link Python3Parser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitNext(Python3Parser.NextContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link Python3Parser#space}.
-	 * @param ctx the parse tree
-	 */
-	void enterSpace(Python3Parser.SpaceContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link Python3Parser#space}.
-	 * @param ctx the parse tree
-	 */
-	void exitSpace(Python3Parser.SpaceContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link Python3Parser#unindented_statement}.
-	 * @param ctx the parse tree
-	 */
-	void enterUnindented_statement(Python3Parser.Unindented_statementContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link Python3Parser#unindented_statement}.
-	 * @param ctx the parse tree
-	 */
-	void exitUnindented_statement(Python3Parser.Unindented_statementContext ctx);
+	void exitStatement(Python3Parser.StatementContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link Python3Parser#var_assignment}.
 	 * @param ctx the parse tree
@@ -97,15 +77,35 @@ public interface Python3Listener extends ParseTreeListener {
 	 */
 	void exitElse_statement(Python3Parser.Else_statementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link Python3Parser#indented_statement}.
+	 * Enter a parse tree produced by {@link Python3Parser#while_statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterIndented_statement(Python3Parser.Indented_statementContext ctx);
+	void enterWhile_statement(Python3Parser.While_statementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link Python3Parser#indented_statement}.
+	 * Exit a parse tree produced by {@link Python3Parser#while_statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitIndented_statement(Python3Parser.Indented_statementContext ctx);
+	void exitWhile_statement(Python3Parser.While_statementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link Python3Parser#for_statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterFor_statement(Python3Parser.For_statementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link Python3Parser#for_statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitFor_statement(Python3Parser.For_statementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link Python3Parser#range_statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterRange_statement(Python3Parser.Range_statementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link Python3Parser#range_statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitRange_statement(Python3Parser.Range_statementContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link Python3Parser#type}.
 	 * @param ctx the parse tree

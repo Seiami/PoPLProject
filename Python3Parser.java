@@ -19,30 +19,31 @@ public class Python3Parser extends Parser {
 		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, 
 		T__9=10, T__10=11, T__11=12, T__12=13, T__13=14, T__14=15, T__15=16, T__16=17, 
 		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, T__22=23, T__23=24, 
-		T__24=25, T__25=26, T__26=27, T__27=28, INT=29, FLOAT=30, VARIABLE=31, 
-		BOOLEAN=32, STRING=33, CHAR=34;
+		T__24=25, T__25=26, T__26=27, T__27=28, NEWLINE=29, INT=30, FLOAT=31, 
+		BOOLEAN=32, VARIABLE=33, STRING=34, CHAR=35, SKIPP=36, BLOCK_COMMENT=37, 
+		Indent=38, Dedent=39;
 	public static final int
-		RULE_start = 0, RULE_next = 1, RULE_space = 2, RULE_unindented_statement = 3, 
-		RULE_var_assignment = 4, RULE_var_operation = 5, RULE_if_statement = 6, 
-		RULE_elif_statement = 7, RULE_else_statement = 8, RULE_indented_statement = 9, 
+		RULE_start = 0, RULE_statement = 1, RULE_var_assignment = 2, RULE_var_operation = 3, 
+		RULE_if_statement = 4, RULE_elif_statement = 5, RULE_else_statement = 6, 
+		RULE_while_statement = 7, RULE_for_statement = 8, RULE_range_statement = 9, 
 		RULE_type = 10, RULE_equality = 11, RULE_equation = 12, RULE_number = 13, 
 		RULE_math_operator = 14, RULE_comp_operator = 15, RULE_list = 16;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"start", "next", "space", "unindented_statement", "var_assignment", "var_operation", 
-			"if_statement", "elif_statement", "else_statement", "indented_statement", 
-			"type", "equality", "equation", "number", "math_operator", "comp_operator", 
-			"list"
+			"start", "statement", "var_assignment", "var_operation", "if_statement", 
+			"elif_statement", "else_statement", "while_statement", "for_statement", 
+			"range_statement", "type", "equality", "equation", "number", "math_operator", 
+			"comp_operator", "list"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
-			null, "'\\r'", "'\\n'", "' '", "'\\t'", "'='", "'if'", "':'", "'elif'", 
-			"'else'", "'('", "'not'", "')'", "'and'", "'or'", "'+'", "'-'", "'*'", 
-			"'/'", "'%'", "'=='", "'!='", "'<='", "'>='", "'<'", "'>'", "'['", "']'", 
-			"','"
+			null, "'='", "'if'", "':'", "'elif'", "'else'", "'while'", "'for'", "'in'", 
+			"'range('", "','", "')'", "'('", "'not'", "'and'", "'or'", "'+'", "'-'", 
+			"'*'", "'/'", "'%'", "'=='", "'!='", "'<='", "'>='", "'<'", "'>'", "'['", 
+			"']'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -50,8 +51,8 @@ public class Python3Parser extends Parser {
 		return new String[] {
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
-			null, null, null, null, null, "INT", "FLOAT", "VARIABLE", "BOOLEAN", 
-			"STRING", "CHAR"
+			null, null, null, null, null, "NEWLINE", "INT", "FLOAT", "BOOLEAN", "VARIABLE", 
+			"STRING", "CHAR", "SKIPP", "BLOCK_COMMENT", "Indent", "Dedent"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -107,15 +108,16 @@ public class Python3Parser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class StartContext extends ParserRuleContext {
-		public Unindented_statementContext unindented_statement() {
-			return getRuleContext(Unindented_statementContext.class,0);
-		}
 		public TerminalNode EOF() { return getToken(Python3Parser.EOF, 0); }
-		public List<NextContext> next() {
-			return getRuleContexts(NextContext.class);
+		public List<TerminalNode> NEWLINE() { return getTokens(Python3Parser.NEWLINE); }
+		public TerminalNode NEWLINE(int i) {
+			return getToken(Python3Parser.NEWLINE, i);
 		}
-		public NextContext next(int i) {
-			return getRuleContext(NextContext.class,i);
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
+		}
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
 		}
 		public StartContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -138,22 +140,37 @@ public class Python3Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(37);
+			setState(38);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 30L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 9126805700L) != 0)) {
 				{
-				{
-				setState(34);
-				next();
+				setState(36);
+				_errHandler.sync(this);
+				switch (_input.LA(1)) {
+				case NEWLINE:
+					{
+					setState(34);
+					match(NEWLINE);
+					}
+					break;
+				case T__1:
+				case T__5:
+				case T__6:
+				case VARIABLE:
+					{
+					setState(35);
+					statement();
+					}
+					break;
+				default:
+					throw new NoViableAltException(this);
 				}
 				}
-				setState(39);
+				setState(40);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(40);
-			unindented_statement();
 			setState(41);
 			match(EOF);
 			}
@@ -170,206 +187,100 @@ public class Python3Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class NextContext extends ParserRuleContext {
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
-		}
-		public NextContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_next; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterNext(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitNext(this);
-		}
-	}
-
-	public final NextContext next() throws RecognitionException {
-		NextContext _localctx = new NextContext(_ctx, getState());
-		enterRule(_localctx, 2, RULE_next);
-		int _la;
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(46);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(43);
-				space();
-				}
-				}
-				setState(48);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(50);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==T__0) {
-				{
-				setState(49);
-				match(T__0);
-				}
-			}
-
-			setState(52);
-			match(T__1);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class SpaceContext extends ParserRuleContext {
-		public SpaceContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_space; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterSpace(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitSpace(this);
-		}
-	}
-
-	public final SpaceContext space() throws RecognitionException {
-		SpaceContext _localctx = new SpaceContext(_ctx, getState());
-		enterRule(_localctx, 4, RULE_space);
-		int _la;
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(54);
-			_la = _input.LA(1);
-			if ( !(_la==T__2 || _la==T__3) ) {
-			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
-				consume();
-			}
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class Unindented_statementContext extends ParserRuleContext {
-		public If_statementContext if_statement() {
-			return getRuleContext(If_statementContext.class,0);
-		}
+	public static class StatementContext extends ParserRuleContext {
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode EOF() { return getToken(Python3Parser.EOF, 0); }
 		public Var_assignmentContext var_assignment() {
 			return getRuleContext(Var_assignmentContext.class,0);
 		}
 		public Var_operationContext var_operation() {
 			return getRuleContext(Var_operationContext.class,0);
 		}
-		public Unindented_statementContext unindented_statement() {
-			return getRuleContext(Unindented_statementContext.class,0);
+		public If_statementContext if_statement() {
+			return getRuleContext(If_statementContext.class,0);
 		}
-		public List<NextContext> next() {
-			return getRuleContexts(NextContext.class);
+		public While_statementContext while_statement() {
+			return getRuleContext(While_statementContext.class,0);
 		}
-		public NextContext next(int i) {
-			return getRuleContext(NextContext.class,i);
+		public For_statementContext for_statement() {
+			return getRuleContext(For_statementContext.class,0);
 		}
-		public Unindented_statementContext(ParserRuleContext parent, int invokingState) {
+		public StatementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_unindented_statement; }
+		@Override public int getRuleIndex() { return RULE_statement; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterUnindented_statement(this);
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterStatement(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitUnindented_statement(this);
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitStatement(this);
 		}
 	}
 
-	public final Unindented_statementContext unindented_statement() throws RecognitionException {
-		Unindented_statementContext _localctx = new Unindented_statementContext(_ctx, getState());
-		enterRule(_localctx, 6, RULE_unindented_statement);
+	public final StatementContext statement() throws RecognitionException {
+		StatementContext _localctx = new StatementContext(_ctx, getState());
+		enterRule(_localctx, 2, RULE_statement);
 		int _la;
 		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(59);
+			setState(52);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,3,_ctx) ) {
-			case 1:
+			switch (_input.LA(1)) {
+			case VARIABLE:
+				enterOuterAlt(_localctx, 1);
 				{
-				setState(56);
+				setState(45);
+				_errHandler.sync(this);
+				switch ( getInterpreter().adaptivePredict(_input,2,_ctx) ) {
+				case 1:
+					{
+					setState(43);
+					var_assignment();
+					}
+					break;
+				case 2:
+					{
+					setState(44);
+					var_operation();
+					}
+					break;
+				}
+				setState(47);
+				_la = _input.LA(1);
+				if ( !(_la==EOF || _la==NEWLINE) ) {
+				_errHandler.recoverInline(this);
+				}
+				else {
+					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+					_errHandler.reportMatch(this);
+					consume();
+				}
+				}
+				break;
+			case T__1:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(49);
 				if_statement();
 				}
 				break;
-			case 2:
+			case T__5:
+				enterOuterAlt(_localctx, 3);
 				{
-				setState(57);
-				var_assignment();
+				setState(50);
+				while_statement();
 				}
 				break;
-			case 3:
+			case T__6:
+				enterOuterAlt(_localctx, 4);
 				{
-				setState(58);
-				var_operation();
+				setState(51);
+				for_statement();
 				}
 				break;
-			}
-			setState(68);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 30L) != 0)) {
-				{
-				setState(62); 
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				do {
-					{
-					{
-					setState(61);
-					next();
-					}
-					}
-					setState(64); 
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 30L) != 0) );
-				setState(66);
-				unindented_statement();
-				}
-			}
-
+			default:
+				throw new NoViableAltException(this);
 			}
 		}
 		catch (RecognitionException re) {
@@ -392,12 +303,6 @@ public class Python3Parser extends Parser {
 		public TypeContext type() {
 			return getRuleContext(TypeContext.class,0);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
-		}
 		public Var_assignmentContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -414,55 +319,26 @@ public class Python3Parser extends Parser {
 
 	public final Var_assignmentContext var_assignment() throws RecognitionException {
 		Var_assignmentContext _localctx = new Var_assignmentContext(_ctx, getState());
-		enterRule(_localctx, 8, RULE_var_assignment);
-		int _la;
+		enterRule(_localctx, 4, RULE_var_assignment);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(70);
+			setState(54);
 			match(VARIABLE);
-			setState(74);
+			setState(55);
+			match(T__0);
+			setState(58);
 			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(71);
-				space();
-				}
-				}
-				setState(76);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(77);
-			match(T__4);
-			setState(81);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(78);
-				space();
-				}
-				}
-				setState(83);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(86);
-			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,8,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,4,_ctx) ) {
 			case 1:
 				{
-				setState(84);
+				setState(56);
 				equation();
 				}
 				break;
 			case 2:
 				{
-				setState(85);
+				setState(57);
 				type();
 				}
 				break;
@@ -495,12 +371,6 @@ public class Python3Parser extends Parser {
 		public EquationContext equation() {
 			return getRuleContext(EquationContext.class,0);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
-		}
 		public Var_operationContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -517,63 +387,34 @@ public class Python3Parser extends Parser {
 
 	public final Var_operationContext var_operation() throws RecognitionException {
 		Var_operationContext _localctx = new Var_operationContext(_ctx, getState());
-		enterRule(_localctx, 10, RULE_var_operation);
-		int _la;
+		enterRule(_localctx, 6, RULE_var_operation);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(88);
+			setState(60);
 			match(VARIABLE);
-			setState(92);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(89);
-				space();
-				}
-				}
-				setState(94);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(95);
+			setState(61);
 			math_operator();
-			setState(96);
-			match(T__4);
-			setState(100);
+			setState(62);
+			match(T__0);
+			setState(66);
 			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(97);
-				space();
-				}
-				}
-				setState(102);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(106);
-			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,11,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,5,_ctx) ) {
 			case 1:
 				{
-				setState(103);
+				setState(63);
 				number();
 				}
 				break;
 			case 2:
 				{
-				setState(104);
+				setState(64);
 				match(VARIABLE);
 				}
 				break;
 			case 3:
 				{
-				setState(105);
+				setState(65);
 				equation();
 				}
 				break;
@@ -596,14 +437,14 @@ public class Python3Parser extends Parser {
 		public EqualityContext equality() {
 			return getRuleContext(EqualityContext.class,0);
 		}
-		public Indented_statementContext indented_statement() {
-			return getRuleContext(Indented_statementContext.class,0);
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode Indent() { return getToken(Python3Parser.Indent, 0); }
+		public TerminalNode Dedent() { return getToken(Python3Parser.Dedent, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
 		}
 		public List<Elif_statementContext> elif_statement() {
 			return getRuleContexts(Elif_statementContext.class);
@@ -613,12 +454,6 @@ public class Python3Parser extends Parser {
 		}
 		public Else_statementContext else_statement() {
 			return getRuleContext(Else_statementContext.class,0);
-		}
-		public List<NextContext> next() {
-			return getRuleContexts(NextContext.class);
-		}
-		public NextContext next(int i) {
-			return getRuleContext(NextContext.class,i);
 		}
 		public If_statementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -636,116 +471,61 @@ public class Python3Parser extends Parser {
 
 	public final If_statementContext if_statement() throws RecognitionException {
 		If_statementContext _localctx = new If_statementContext(_ctx, getState());
-		enterRule(_localctx, 12, RULE_if_statement);
+		enterRule(_localctx, 8, RULE_if_statement);
 		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(108);
-			match(T__5);
-			setState(112);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,12,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(109);
-					space();
-					}
-					} 
-				}
-				setState(114);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,12,_ctx);
-			}
-			setState(115);
+			setState(68);
+			match(T__1);
+			setState(69);
 			equality();
-			setState(119);
+			setState(70);
+			match(T__2);
+			setState(71);
+			match(NEWLINE);
+			setState(72);
+			match(Indent);
+			setState(74); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
+			do {
 				{
 				{
-				setState(116);
-				space();
+				setState(73);
+				statement();
 				}
 				}
-				setState(121);
+				setState(76); 
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8589934788L) != 0) );
+			setState(78);
+			match(Dedent);
+			setState(82);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while (_la==T__3) {
+				{
+				{
+				setState(79);
+				elif_statement();
+				}
+				}
+				setState(84);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(122);
-			match(T__6);
-			setState(124);
+			setState(86);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==T__0) {
+			if (_la==T__4) {
 				{
-				setState(123);
-				match(T__0);
+				setState(85);
+				else_statement();
 				}
 			}
 
-			setState(126);
-			match(T__1);
-			setState(127);
-			indented_statement();
-			setState(137);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,16,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(129); 
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					do {
-						{
-						{
-						setState(128);
-						next();
-						}
-						}
-						setState(131); 
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 30L) != 0) );
-					setState(133);
-					elif_statement();
-					}
-					} 
-				}
-				setState(139);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,16,_ctx);
-			}
-			setState(147);
-			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,18,_ctx) ) {
-			case 1:
-				{
-				setState(141); 
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				do {
-					{
-					{
-					setState(140);
-					next();
-					}
-					}
-					setState(143); 
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 30L) != 0) );
-				setState(145);
-				else_statement();
-				}
-				break;
-			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -764,14 +544,14 @@ public class Python3Parser extends Parser {
 		public EqualityContext equality() {
 			return getRuleContext(EqualityContext.class,0);
 		}
-		public Indented_statementContext indented_statement() {
-			return getRuleContext(Indented_statementContext.class,0);
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode Indent() { return getToken(Python3Parser.Indent, 0); }
+		public TerminalNode Dedent() { return getToken(Python3Parser.Dedent, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
 		}
 		public Elif_statementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -789,62 +569,37 @@ public class Python3Parser extends Parser {
 
 	public final Elif_statementContext elif_statement() throws RecognitionException {
 		Elif_statementContext _localctx = new Elif_statementContext(_ctx, getState());
-		enterRule(_localctx, 14, RULE_elif_statement);
+		enterRule(_localctx, 10, RULE_elif_statement);
 		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(149);
-			match(T__7);
-			setState(153);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(150);
-					space();
-					}
-					} 
-				}
-				setState(155);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
-			}
-			setState(156);
+			setState(88);
+			match(T__3);
+			setState(89);
 			equality();
-			setState(160);
+			setState(90);
+			match(T__2);
+			setState(91);
+			match(NEWLINE);
+			setState(92);
+			match(Indent);
+			setState(94); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
+			do {
 				{
 				{
-				setState(157);
-				space();
+				setState(93);
+				statement();
 				}
 				}
-				setState(162);
+				setState(96); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			}
-			setState(163);
-			match(T__6);
-			setState(165);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==T__0) {
-				{
-				setState(164);
-				match(T__0);
-				}
-			}
-
-			setState(167);
-			match(T__1);
-			setState(168);
-			indented_statement();
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8589934788L) != 0) );
+			setState(98);
+			match(Dedent);
 			}
 		}
 		catch (RecognitionException re) {
@@ -860,14 +615,14 @@ public class Python3Parser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class Else_statementContext extends ParserRuleContext {
-		public Indented_statementContext indented_statement() {
-			return getRuleContext(Indented_statementContext.class,0);
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode Indent() { return getToken(Python3Parser.Indent, 0); }
+		public TerminalNode Dedent() { return getToken(Python3Parser.Dedent, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
 		}
 		public Else_statementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -885,43 +640,35 @@ public class Python3Parser extends Parser {
 
 	public final Else_statementContext else_statement() throws RecognitionException {
 		Else_statementContext _localctx = new Else_statementContext(_ctx, getState());
-		enterRule(_localctx, 16, RULE_else_statement);
+		enterRule(_localctx, 12, RULE_else_statement);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(170);
-			match(T__8);
-			setState(174);
+			setState(100);
+			match(T__4);
+			setState(101);
+			match(T__2);
+			setState(102);
+			match(NEWLINE);
+			setState(103);
+			match(Indent);
+			setState(105); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
+			do {
 				{
 				{
-				setState(171);
-				space();
+				setState(104);
+				statement();
 				}
 				}
-				setState(176);
+				setState(107); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			}
-			setState(177);
-			match(T__6);
-			setState(179);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==T__0) {
-				{
-				setState(178);
-				match(T__0);
-				}
-			}
-
-			setState(181);
-			match(T__1);
-			setState(182);
-			indented_statement();
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8589934788L) != 0) );
+			setState(109);
+			match(Dedent);
 			}
 		}
 		catch (RecognitionException re) {
@@ -936,122 +683,282 @@ public class Python3Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class Indented_statementContext extends ParserRuleContext {
-		public Var_assignmentContext var_assignment() {
-			return getRuleContext(Var_assignmentContext.class,0);
+	public static class While_statementContext extends ParserRuleContext {
+		public EqualityContext equality() {
+			return getRuleContext(EqualityContext.class,0);
 		}
-		public Indented_statementContext indented_statement() {
-			return getRuleContext(Indented_statementContext.class,0);
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode Indent() { return getToken(Python3Parser.Indent, 0); }
+		public TerminalNode Dedent() { return getToken(Python3Parser.Dedent, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
 		}
-		public List<NextContext> next() {
-			return getRuleContexts(NextContext.class);
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
 		}
-		public NextContext next(int i) {
-			return getRuleContext(NextContext.class,i);
-		}
-		public Var_operationContext var_operation() {
-			return getRuleContext(Var_operationContext.class,0);
-		}
-		public Indented_statementContext(ParserRuleContext parent, int invokingState) {
+		public While_statementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_indented_statement; }
+		@Override public int getRuleIndex() { return RULE_while_statement; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterIndented_statement(this);
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterWhile_statement(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitIndented_statement(this);
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitWhile_statement(this);
 		}
 	}
 
-	public final Indented_statementContext indented_statement() throws RecognitionException {
-		Indented_statementContext _localctx = new Indented_statementContext(_ctx, getState());
-		enterRule(_localctx, 18, RULE_indented_statement);
+	public final While_statementContext while_statement() throws RecognitionException {
+		While_statementContext _localctx = new While_statementContext(_ctx, getState());
+		enterRule(_localctx, 14, RULE_while_statement);
+		int _la;
 		try {
-			int _alt;
-			setState(206);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(111);
+			match(T__5);
+			setState(112);
+			equality();
+			setState(113);
+			match(T__2);
+			setState(114);
+			match(NEWLINE);
+			setState(115);
+			match(Indent);
+			setState(117); 
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,28,_ctx) ) {
-			case 1:
-				enterOuterAlt(_localctx, 1);
+			_la = _input.LA(1);
+			do {
 				{
-				setState(184);
-				match(T__3);
-				setState(185);
-				var_assignment();
-				setState(193);
+				{
+				setState(116);
+				statement();
+				}
+				}
+				setState(119); 
 				_errHandler.sync(this);
-				switch ( getInterpreter().adaptivePredict(_input,25,_ctx) ) {
+				_la = _input.LA(1);
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8589934788L) != 0) );
+			setState(121);
+			match(Dedent);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class For_statementContext extends ParserRuleContext {
+		public List<TerminalNode> VARIABLE() { return getTokens(Python3Parser.VARIABLE); }
+		public TerminalNode VARIABLE(int i) {
+			return getToken(Python3Parser.VARIABLE, i);
+		}
+		public TerminalNode NEWLINE() { return getToken(Python3Parser.NEWLINE, 0); }
+		public TerminalNode Indent() { return getToken(Python3Parser.Indent, 0); }
+		public TerminalNode Dedent() { return getToken(Python3Parser.Dedent, 0); }
+		public Range_statementContext range_statement() {
+			return getRuleContext(Range_statementContext.class,0);
+		}
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
+		}
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
+		}
+		public For_statementContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_for_statement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterFor_statement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitFor_statement(this);
+		}
+	}
+
+	public final For_statementContext for_statement() throws RecognitionException {
+		For_statementContext _localctx = new For_statementContext(_ctx, getState());
+		enterRule(_localctx, 16, RULE_for_statement);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(123);
+			match(T__6);
+			setState(124);
+			match(VARIABLE);
+			setState(125);
+			match(T__7);
+			setState(128);
+			_errHandler.sync(this);
+			switch (_input.LA(1)) {
+			case VARIABLE:
+				{
+				setState(126);
+				match(VARIABLE);
+				}
+				break;
+			case T__8:
+				{
+				setState(127);
+				range_statement();
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
+			}
+			setState(130);
+			match(T__2);
+			setState(131);
+			match(NEWLINE);
+			setState(132);
+			match(Indent);
+			setState(134); 
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			do {
+				{
+				{
+				setState(133);
+				statement();
+				}
+				}
+				setState(136); 
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8589934788L) != 0) );
+			setState(138);
+			match(Dedent);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class Range_statementContext extends ParserRuleContext {
+		public List<NumberContext> number() {
+			return getRuleContexts(NumberContext.class);
+		}
+		public NumberContext number(int i) {
+			return getRuleContext(NumberContext.class,i);
+		}
+		public List<TerminalNode> VARIABLE() { return getTokens(Python3Parser.VARIABLE); }
+		public TerminalNode VARIABLE(int i) {
+			return getToken(Python3Parser.VARIABLE, i);
+		}
+		public Range_statementContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_range_statement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).enterRange_statement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof Python3Listener ) ((Python3Listener)listener).exitRange_statement(this);
+		}
+	}
+
+	public final Range_statementContext range_statement() throws RecognitionException {
+		Range_statementContext _localctx = new Range_statementContext(_ctx, getState());
+		enterRule(_localctx, 18, RULE_range_statement);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(140);
+			match(T__8);
+			setState(146);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,15,_ctx) ) {
+			case 1:
+				{
+				setState(143);
+				_errHandler.sync(this);
+				switch ( getInterpreter().adaptivePredict(_input,14,_ctx) ) {
 				case 1:
 					{
-					setState(187); 
-					_errHandler.sync(this);
-					_alt = 1;
-					do {
-						switch (_alt) {
-						case 1:
-							{
-							{
-							setState(186);
-							next();
-							}
-							}
-							break;
-						default:
-							throw new NoViableAltException(this);
-						}
-						setState(189); 
-						_errHandler.sync(this);
-						_alt = getInterpreter().adaptivePredict(_input,24,_ctx);
-					} while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER );
-					setState(191);
-					indented_statement();
+					setState(141);
+					number();
+					}
+					break;
+				case 2:
+					{
+					setState(142);
+					match(VARIABLE);
 					}
 					break;
 				}
+				setState(145);
+				match(T__9);
+				}
+				break;
+			}
+			setState(150);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,16,_ctx) ) {
+			case 1:
+				{
+				setState(148);
+				number();
 				}
 				break;
 			case 2:
-				enterOuterAlt(_localctx, 2);
 				{
-				setState(195);
-				match(T__3);
-				setState(196);
-				var_operation();
-				setState(204);
+				setState(149);
+				match(VARIABLE);
+				}
+				break;
+			}
+			setState(157);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==T__9) {
+				{
+				setState(152);
+				match(T__9);
+				setState(155);
 				_errHandler.sync(this);
-				switch ( getInterpreter().adaptivePredict(_input,27,_ctx) ) {
+				switch ( getInterpreter().adaptivePredict(_input,17,_ctx) ) {
 				case 1:
 					{
-					setState(198); 
-					_errHandler.sync(this);
-					_alt = 1;
-					do {
-						switch (_alt) {
-						case 1:
-							{
-							{
-							setState(197);
-							next();
-							}
-							}
-							break;
-						default:
-							throw new NoViableAltException(this);
-						}
-						setState(200); 
-						_errHandler.sync(this);
-						_alt = getInterpreter().adaptivePredict(_input,26,_ctx);
-					} while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER );
-					setState(202);
-					indented_statement();
+					setState(153);
+					number();
+					}
+					break;
+				case 2:
+					{
+					setState(154);
+					match(VARIABLE);
 					}
 					break;
 				}
 				}
-				break;
+			}
+
+			setState(159);
+			match(T__10);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1095,48 +1002,48 @@ public class Python3Parser extends Parser {
 		TypeContext _localctx = new TypeContext(_ctx, getState());
 		enterRule(_localctx, 20, RULE_type);
 		try {
-			setState(214);
+			setState(167);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,29,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,19,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(208);
+				setState(161);
 				match(VARIABLE);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(209);
+				setState(162);
 				match(BOOLEAN);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(210);
+				setState(163);
 				number();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(211);
+				setState(164);
 				match(STRING);
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(212);
+				setState(165);
 				list();
 				}
 				break;
 			case 6:
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(213);
+				setState(166);
 				match(CHAR);
 				}
 				break;
@@ -1160,12 +1067,6 @@ public class Python3Parser extends Parser {
 		}
 		public TypeContext type(int i) {
 			return getRuleContext(TypeContext.class,i);
-		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
 		}
 		public Comp_operatorContext comp_operator() {
 			return getRuleContext(Comp_operatorContext.class,0);
@@ -1192,121 +1093,60 @@ public class Python3Parser extends Parser {
 		enterRule(_localctx, 22, RULE_equality);
 		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(217);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==T__9) {
-				{
-				setState(216);
-				match(T__9);
-				}
-			}
-
-			setState(220);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if (_la==T__10) {
-				{
-				setState(219);
-				match(T__10);
-				}
-			}
-
-			setState(225);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while (_la==T__2 || _la==T__3) {
-				{
-				{
-				setState(222);
-				space();
-				}
-				}
-				setState(227);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
-			setState(228);
-			type();
-			setState(232);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,33,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(229);
-					space();
-					}
-					} 
-				}
-				setState(234);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,33,_ctx);
-			}
-			setState(244);
-			_errHandler.sync(this);
-			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 66060288L) != 0)) {
-				{
-				setState(235);
-				comp_operator();
-				setState(239);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				while (_la==T__2 || _la==T__3) {
-					{
-					{
-					setState(236);
-					space();
-					}
-					}
-					setState(241);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				}
-				setState(242);
-				type();
-				}
-			}
-
-			setState(247);
+			setState(170);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==T__11) {
 				{
-				setState(246);
+				setState(169);
 				match(T__11);
 				}
 			}
 
-			setState(252);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,37,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(249);
-					space();
-					}
-					} 
-				}
-				setState(254);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,37,_ctx);
-			}
-			setState(263);
+			setState(173);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==T__12 || _la==T__13) {
+			if (_la==T__12) {
 				{
-				setState(255);
+				setState(172);
+				match(T__12);
+				}
+			}
+
+			setState(175);
+			type();
+			setState(179);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 132120576L) != 0)) {
+				{
+				setState(176);
+				comp_operator();
+				setState(177);
+				type();
+				}
+			}
+
+			setState(182);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==T__10) {
+				{
+				setState(181);
+				match(T__10);
+				}
+			}
+
+			setState(186);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==T__13 || _la==T__14) {
+				{
+				setState(184);
 				_la = _input.LA(1);
-				if ( !(_la==T__12 || _la==T__13) ) {
+				if ( !(_la==T__13 || _la==T__14) ) {
 				_errHandler.recoverInline(this);
 				}
 				else {
@@ -1314,23 +1154,7 @@ public class Python3Parser extends Parser {
 					_errHandler.reportMatch(this);
 					consume();
 				}
-				setState(259);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,38,_ctx);
-				while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-					if ( _alt==1 ) {
-						{
-						{
-						setState(256);
-						space();
-						}
-						} 
-					}
-					setState(261);
-					_errHandler.sync(this);
-					_alt = getInterpreter().adaptivePredict(_input,38,_ctx);
-				}
-				setState(262);
+				setState(185);
 				equality();
 				}
 			}
@@ -1362,12 +1186,6 @@ public class Python3Parser extends Parser {
 		public Math_operatorContext math_operator(int i) {
 			return getRuleContext(Math_operatorContext.class,i);
 		}
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
-		}
 		public EquationContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -1387,56 +1205,25 @@ public class Python3Parser extends Parser {
 		enterRule(_localctx, 24, RULE_equation);
 		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(265);
+			setState(188);
 			number();
-			setState(283);
+			setState(194);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,42,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(269);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					while (_la==T__2 || _la==T__3) {
-						{
-						{
-						setState(266);
-						space();
-						}
-						}
-						setState(271);
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					}
-					setState(272);
-					math_operator();
-					setState(276);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					while (_la==T__2 || _la==T__3) {
-						{
-						{
-						setState(273);
-						space();
-						}
-						}
-						setState(278);
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					}
-					setState(279);
-					number();
-					}
-					} 
+			_la = _input.LA(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2031616L) != 0)) {
+				{
+				{
+				setState(189);
+				math_operator();
+				setState(190);
+				number();
 				}
-				setState(285);
+				}
+				setState(196);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,42,_ctx);
+				_la = _input.LA(1);
 			}
 			}
 		}
@@ -1475,23 +1262,23 @@ public class Python3Parser extends Parser {
 		enterRule(_localctx, 26, RULE_number);
 		int _la;
 		try {
-			setState(291);
+			setState(202);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
-			case T__14:
 			case T__15:
+			case T__16:
 			case INT:
 			case FLOAT:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(287);
+				setState(198);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				if (_la==T__14 || _la==T__15) {
+				if (_la==T__15 || _la==T__16) {
 					{
-					setState(286);
+					setState(197);
 					_la = _input.LA(1);
-					if ( !(_la==T__14 || _la==T__15) ) {
+					if ( !(_la==T__15 || _la==T__16) ) {
 					_errHandler.recoverInline(this);
 					}
 					else {
@@ -1502,7 +1289,7 @@ public class Python3Parser extends Parser {
 					}
 				}
 
-				setState(289);
+				setState(200);
 				_la = _input.LA(1);
 				if ( !(_la==INT || _la==FLOAT) ) {
 				_errHandler.recoverInline(this);
@@ -1517,7 +1304,7 @@ public class Python3Parser extends Parser {
 			case VARIABLE:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(290);
+				setState(201);
 				match(VARIABLE);
 				}
 				break;
@@ -1559,9 +1346,9 @@ public class Python3Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(293);
+			setState(204);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 1015808L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 2031616L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1605,9 +1392,9 @@ public class Python3Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(295);
+			setState(206);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 66060288L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 132120576L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1630,12 +1417,6 @@ public class Python3Parser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ListContext extends ParserRuleContext {
-		public List<SpaceContext> space() {
-			return getRuleContexts(SpaceContext.class);
-		}
-		public SpaceContext space(int i) {
-			return getRuleContext(SpaceContext.class,i);
-		}
 		public List<TypeContext> type() {
 			return getRuleContexts(TypeContext.class);
 		}
@@ -1661,113 +1442,43 @@ public class Python3Parser extends Parser {
 		enterRule(_localctx, 32, RULE_list);
 		int _la;
 		try {
-			setState(340);
+			setState(221);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,51,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,29,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(297);
-				match(T__25);
-				setState(301);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				while (_la==T__2 || _la==T__3) {
-					{
-					{
-					setState(298);
-					space();
-					}
-					}
-					setState(303);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				}
-				setState(304);
+				setState(208);
 				match(T__26);
+				setState(209);
+				match(T__27);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(305);
-				match(T__25);
-				setState(309);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				while (_la==T__2 || _la==T__3) {
-					{
-					{
-					setState(306);
-					space();
-					}
-					}
-					setState(311);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				}
-				setState(312);
-				type();
-				setState(316);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				while (_la==T__2 || _la==T__3) {
-					{
-					{
-					setState(313);
-					space();
-					}
-					}
-					setState(318);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				}
-				setState(335);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				while (_la==T__27) {
-					{
-					{
-					setState(319);
-					match(T__27);
-					setState(323);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					while (_la==T__2 || _la==T__3) {
-						{
-						{
-						setState(320);
-						space();
-						}
-						}
-						setState(325);
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					}
-					setState(326);
-					type();
-					setState(330);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-					while (_la==T__2 || _la==T__3) {
-						{
-						{
-						setState(327);
-						space();
-						}
-						}
-						setState(332);
-						_errHandler.sync(this);
-						_la = _input.LA(1);
-					}
-					}
-					}
-					setState(337);
-					_errHandler.sync(this);
-					_la = _input.LA(1);
-				}
-				setState(338);
+				setState(210);
 				match(T__26);
+				setState(211);
+				type();
+				setState(216);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				while (_la==T__9) {
+					{
+					{
+					setState(212);
+					match(T__9);
+					setState(213);
+					type();
+					}
+					}
+					setState(218);
+					_errHandler.sync(this);
+					_la = _input.LA(1);
+				}
+				setState(219);
+				match(T__27);
 				}
 				break;
 			}
@@ -1784,238 +1495,148 @@ public class Python3Parser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\"\u0157\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001\'\u00e0\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
 		"\f\u0007\f\u0002\r\u0007\r\u0002\u000e\u0007\u000e\u0002\u000f\u0007\u000f"+
-		"\u0002\u0010\u0007\u0010\u0001\u0000\u0005\u0000$\b\u0000\n\u0000\f\u0000"+
-		"\'\t\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0005\u0001"+
-		"-\b\u0001\n\u0001\f\u00010\t\u0001\u0001\u0001\u0003\u00013\b\u0001\u0001"+
-		"\u0001\u0001\u0001\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001"+
-		"\u0003\u0003\u0003<\b\u0003\u0001\u0003\u0004\u0003?\b\u0003\u000b\u0003"+
-		"\f\u0003@\u0001\u0003\u0001\u0003\u0003\u0003E\b\u0003\u0001\u0004\u0001"+
-		"\u0004\u0005\u0004I\b\u0004\n\u0004\f\u0004L\t\u0004\u0001\u0004\u0001"+
-		"\u0004\u0005\u0004P\b\u0004\n\u0004\f\u0004S\t\u0004\u0001\u0004\u0001"+
-		"\u0004\u0003\u0004W\b\u0004\u0001\u0005\u0001\u0005\u0005\u0005[\b\u0005"+
-		"\n\u0005\f\u0005^\t\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0005\u0005"+
-		"c\b\u0005\n\u0005\f\u0005f\t\u0005\u0001\u0005\u0001\u0005\u0001\u0005"+
-		"\u0003\u0005k\b\u0005\u0001\u0006\u0001\u0006\u0005\u0006o\b\u0006\n\u0006"+
-		"\f\u0006r\t\u0006\u0001\u0006\u0001\u0006\u0005\u0006v\b\u0006\n\u0006"+
-		"\f\u0006y\t\u0006\u0001\u0006\u0001\u0006\u0003\u0006}\b\u0006\u0001\u0006"+
-		"\u0001\u0006\u0001\u0006\u0004\u0006\u0082\b\u0006\u000b\u0006\f\u0006"+
-		"\u0083\u0001\u0006\u0001\u0006\u0005\u0006\u0088\b\u0006\n\u0006\f\u0006"+
-		"\u008b\t\u0006\u0001\u0006\u0004\u0006\u008e\b\u0006\u000b\u0006\f\u0006"+
-		"\u008f\u0001\u0006\u0001\u0006\u0003\u0006\u0094\b\u0006\u0001\u0007\u0001"+
-		"\u0007\u0005\u0007\u0098\b\u0007\n\u0007\f\u0007\u009b\t\u0007\u0001\u0007"+
-		"\u0001\u0007\u0005\u0007\u009f\b\u0007\n\u0007\f\u0007\u00a2\t\u0007\u0001"+
-		"\u0007\u0001\u0007\u0003\u0007\u00a6\b\u0007\u0001\u0007\u0001\u0007\u0001"+
-		"\u0007\u0001\b\u0001\b\u0005\b\u00ad\b\b\n\b\f\b\u00b0\t\b\u0001\b\u0001"+
-		"\b\u0003\b\u00b4\b\b\u0001\b\u0001\b\u0001\b\u0001\t\u0001\t\u0001\t\u0004"+
-		"\t\u00bc\b\t\u000b\t\f\t\u00bd\u0001\t\u0001\t\u0003\t\u00c2\b\t\u0001"+
-		"\t\u0001\t\u0001\t\u0004\t\u00c7\b\t\u000b\t\f\t\u00c8\u0001\t\u0001\t"+
-		"\u0003\t\u00cd\b\t\u0003\t\u00cf\b\t\u0001\n\u0001\n\u0001\n\u0001\n\u0001"+
-		"\n\u0001\n\u0003\n\u00d7\b\n\u0001\u000b\u0003\u000b\u00da\b\u000b\u0001"+
-		"\u000b\u0003\u000b\u00dd\b\u000b\u0001\u000b\u0005\u000b\u00e0\b\u000b"+
-		"\n\u000b\f\u000b\u00e3\t\u000b\u0001\u000b\u0001\u000b\u0005\u000b\u00e7"+
-		"\b\u000b\n\u000b\f\u000b\u00ea\t\u000b\u0001\u000b\u0001\u000b\u0005\u000b"+
-		"\u00ee\b\u000b\n\u000b\f\u000b\u00f1\t\u000b\u0001\u000b\u0001\u000b\u0003"+
-		"\u000b\u00f5\b\u000b\u0001\u000b\u0003\u000b\u00f8\b\u000b\u0001\u000b"+
-		"\u0005\u000b\u00fb\b\u000b\n\u000b\f\u000b\u00fe\t\u000b\u0001\u000b\u0001"+
-		"\u000b\u0005\u000b\u0102\b\u000b\n\u000b\f\u000b\u0105\t\u000b\u0001\u000b"+
-		"\u0003\u000b\u0108\b\u000b\u0001\f\u0001\f\u0005\f\u010c\b\f\n\f\f\f\u010f"+
-		"\t\f\u0001\f\u0001\f\u0005\f\u0113\b\f\n\f\f\f\u0116\t\f\u0001\f\u0001"+
-		"\f\u0005\f\u011a\b\f\n\f\f\f\u011d\t\f\u0001\r\u0003\r\u0120\b\r\u0001"+
-		"\r\u0001\r\u0003\r\u0124\b\r\u0001\u000e\u0001\u000e\u0001\u000f\u0001"+
-		"\u000f\u0001\u0010\u0001\u0010\u0005\u0010\u012c\b\u0010\n\u0010\f\u0010"+
-		"\u012f\t\u0010\u0001\u0010\u0001\u0010\u0001\u0010\u0005\u0010\u0134\b"+
-		"\u0010\n\u0010\f\u0010\u0137\t\u0010\u0001\u0010\u0001\u0010\u0005\u0010"+
-		"\u013b\b\u0010\n\u0010\f\u0010\u013e\t\u0010\u0001\u0010\u0001\u0010\u0005"+
-		"\u0010\u0142\b\u0010\n\u0010\f\u0010\u0145\t\u0010\u0001\u0010\u0001\u0010"+
-		"\u0005\u0010\u0149\b\u0010\n\u0010\f\u0010\u014c\t\u0010\u0005\u0010\u014e"+
-		"\b\u0010\n\u0010\f\u0010\u0151\t\u0010\u0001\u0010\u0001\u0010\u0003\u0010"+
-		"\u0155\b\u0010\u0001\u0010\u0000\u0000\u0011\u0000\u0002\u0004\u0006\b"+
-		"\n\f\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e \u0000\u0006"+
-		"\u0001\u0000\u0003\u0004\u0001\u0000\r\u000e\u0001\u0000\u000f\u0010\u0001"+
-		"\u0000\u001d\u001e\u0001\u0000\u000f\u0013\u0001\u0000\u0014\u0019\u017f"+
-		"\u0000%\u0001\u0000\u0000\u0000\u0002.\u0001\u0000\u0000\u0000\u00046"+
-		"\u0001\u0000\u0000\u0000\u0006;\u0001\u0000\u0000\u0000\bF\u0001\u0000"+
-		"\u0000\u0000\nX\u0001\u0000\u0000\u0000\fl\u0001\u0000\u0000\u0000\u000e"+
-		"\u0095\u0001\u0000\u0000\u0000\u0010\u00aa\u0001\u0000\u0000\u0000\u0012"+
-		"\u00ce\u0001\u0000\u0000\u0000\u0014\u00d6\u0001\u0000\u0000\u0000\u0016"+
-		"\u00d9\u0001\u0000\u0000\u0000\u0018\u0109\u0001\u0000\u0000\u0000\u001a"+
-		"\u0123\u0001\u0000\u0000\u0000\u001c\u0125\u0001\u0000\u0000\u0000\u001e"+
-		"\u0127\u0001\u0000\u0000\u0000 \u0154\u0001\u0000\u0000\u0000\"$\u0003"+
-		"\u0002\u0001\u0000#\"\u0001\u0000\u0000\u0000$\'\u0001\u0000\u0000\u0000"+
-		"%#\u0001\u0000\u0000\u0000%&\u0001\u0000\u0000\u0000&(\u0001\u0000\u0000"+
-		"\u0000\'%\u0001\u0000\u0000\u0000()\u0003\u0006\u0003\u0000)*\u0005\u0000"+
-		"\u0000\u0001*\u0001\u0001\u0000\u0000\u0000+-\u0003\u0004\u0002\u0000"+
-		",+\u0001\u0000\u0000\u0000-0\u0001\u0000\u0000\u0000.,\u0001\u0000\u0000"+
-		"\u0000./\u0001\u0000\u0000\u0000/2\u0001\u0000\u0000\u00000.\u0001\u0000"+
-		"\u0000\u000013\u0005\u0001\u0000\u000021\u0001\u0000\u0000\u000023\u0001"+
-		"\u0000\u0000\u000034\u0001\u0000\u0000\u000045\u0005\u0002\u0000\u0000"+
-		"5\u0003\u0001\u0000\u0000\u000067\u0007\u0000\u0000\u00007\u0005\u0001"+
-		"\u0000\u0000\u00008<\u0003\f\u0006\u00009<\u0003\b\u0004\u0000:<\u0003"+
-		"\n\u0005\u0000;8\u0001\u0000\u0000\u0000;9\u0001\u0000\u0000\u0000;:\u0001"+
-		"\u0000\u0000\u0000<D\u0001\u0000\u0000\u0000=?\u0003\u0002\u0001\u0000"+
-		">=\u0001\u0000\u0000\u0000?@\u0001\u0000\u0000\u0000@>\u0001\u0000\u0000"+
-		"\u0000@A\u0001\u0000\u0000\u0000AB\u0001\u0000\u0000\u0000BC\u0003\u0006"+
-		"\u0003\u0000CE\u0001\u0000\u0000\u0000D>\u0001\u0000\u0000\u0000DE\u0001"+
-		"\u0000\u0000\u0000E\u0007\u0001\u0000\u0000\u0000FJ\u0005\u001f\u0000"+
-		"\u0000GI\u0003\u0004\u0002\u0000HG\u0001\u0000\u0000\u0000IL\u0001\u0000"+
-		"\u0000\u0000JH\u0001\u0000\u0000\u0000JK\u0001\u0000\u0000\u0000KM\u0001"+
-		"\u0000\u0000\u0000LJ\u0001\u0000\u0000\u0000MQ\u0005\u0005\u0000\u0000"+
-		"NP\u0003\u0004\u0002\u0000ON\u0001\u0000\u0000\u0000PS\u0001\u0000\u0000"+
-		"\u0000QO\u0001\u0000\u0000\u0000QR\u0001\u0000\u0000\u0000RV\u0001\u0000"+
-		"\u0000\u0000SQ\u0001\u0000\u0000\u0000TW\u0003\u0018\f\u0000UW\u0003\u0014"+
-		"\n\u0000VT\u0001\u0000\u0000\u0000VU\u0001\u0000\u0000\u0000W\t\u0001"+
-		"\u0000\u0000\u0000X\\\u0005\u001f\u0000\u0000Y[\u0003\u0004\u0002\u0000"+
-		"ZY\u0001\u0000\u0000\u0000[^\u0001\u0000\u0000\u0000\\Z\u0001\u0000\u0000"+
-		"\u0000\\]\u0001\u0000\u0000\u0000]_\u0001\u0000\u0000\u0000^\\\u0001\u0000"+
-		"\u0000\u0000_`\u0003\u001c\u000e\u0000`d\u0005\u0005\u0000\u0000ac\u0003"+
-		"\u0004\u0002\u0000ba\u0001\u0000\u0000\u0000cf\u0001\u0000\u0000\u0000"+
-		"db\u0001\u0000\u0000\u0000de\u0001\u0000\u0000\u0000ej\u0001\u0000\u0000"+
-		"\u0000fd\u0001\u0000\u0000\u0000gk\u0003\u001a\r\u0000hk\u0005\u001f\u0000"+
-		"\u0000ik\u0003\u0018\f\u0000jg\u0001\u0000\u0000\u0000jh\u0001\u0000\u0000"+
-		"\u0000ji\u0001\u0000\u0000\u0000k\u000b\u0001\u0000\u0000\u0000lp\u0005"+
-		"\u0006\u0000\u0000mo\u0003\u0004\u0002\u0000nm\u0001\u0000\u0000\u0000"+
-		"or\u0001\u0000\u0000\u0000pn\u0001\u0000\u0000\u0000pq\u0001\u0000\u0000"+
-		"\u0000qs\u0001\u0000\u0000\u0000rp\u0001\u0000\u0000\u0000sw\u0003\u0016"+
-		"\u000b\u0000tv\u0003\u0004\u0002\u0000ut\u0001\u0000\u0000\u0000vy\u0001"+
-		"\u0000\u0000\u0000wu\u0001\u0000\u0000\u0000wx\u0001\u0000\u0000\u0000"+
-		"xz\u0001\u0000\u0000\u0000yw\u0001\u0000\u0000\u0000z|\u0005\u0007\u0000"+
-		"\u0000{}\u0005\u0001\u0000\u0000|{\u0001\u0000\u0000\u0000|}\u0001\u0000"+
-		"\u0000\u0000}~\u0001\u0000\u0000\u0000~\u007f\u0005\u0002\u0000\u0000"+
-		"\u007f\u0089\u0003\u0012\t\u0000\u0080\u0082\u0003\u0002\u0001\u0000\u0081"+
-		"\u0080\u0001\u0000\u0000\u0000\u0082\u0083\u0001\u0000\u0000\u0000\u0083"+
-		"\u0081\u0001\u0000\u0000\u0000\u0083\u0084\u0001\u0000\u0000\u0000\u0084"+
-		"\u0085\u0001\u0000\u0000\u0000\u0085\u0086\u0003\u000e\u0007\u0000\u0086"+
-		"\u0088\u0001\u0000\u0000\u0000\u0087\u0081\u0001\u0000\u0000\u0000\u0088"+
-		"\u008b\u0001\u0000\u0000\u0000\u0089\u0087\u0001\u0000\u0000\u0000\u0089"+
-		"\u008a\u0001\u0000\u0000\u0000\u008a\u0093\u0001\u0000\u0000\u0000\u008b"+
-		"\u0089\u0001\u0000\u0000\u0000\u008c\u008e\u0003\u0002\u0001\u0000\u008d"+
-		"\u008c\u0001\u0000\u0000\u0000\u008e\u008f\u0001\u0000\u0000\u0000\u008f"+
-		"\u008d\u0001\u0000\u0000\u0000\u008f\u0090\u0001\u0000\u0000\u0000\u0090"+
-		"\u0091\u0001\u0000\u0000\u0000\u0091\u0092\u0003\u0010\b\u0000\u0092\u0094"+
-		"\u0001\u0000\u0000\u0000\u0093\u008d\u0001\u0000\u0000\u0000\u0093\u0094"+
-		"\u0001\u0000\u0000\u0000\u0094\r\u0001\u0000\u0000\u0000\u0095\u0099\u0005"+
-		"\b\u0000\u0000\u0096\u0098\u0003\u0004\u0002\u0000\u0097\u0096\u0001\u0000"+
-		"\u0000\u0000\u0098\u009b\u0001\u0000\u0000\u0000\u0099\u0097\u0001\u0000"+
-		"\u0000\u0000\u0099\u009a\u0001\u0000\u0000\u0000\u009a\u009c\u0001\u0000"+
-		"\u0000\u0000\u009b\u0099\u0001\u0000\u0000\u0000\u009c\u00a0\u0003\u0016"+
-		"\u000b\u0000\u009d\u009f\u0003\u0004\u0002\u0000\u009e\u009d\u0001\u0000"+
-		"\u0000\u0000\u009f\u00a2\u0001\u0000\u0000\u0000\u00a0\u009e\u0001\u0000"+
-		"\u0000\u0000\u00a0\u00a1\u0001\u0000\u0000\u0000\u00a1\u00a3\u0001\u0000"+
-		"\u0000\u0000\u00a2\u00a0\u0001\u0000\u0000\u0000\u00a3\u00a5\u0005\u0007"+
-		"\u0000\u0000\u00a4\u00a6\u0005\u0001\u0000\u0000\u00a5\u00a4\u0001\u0000"+
-		"\u0000\u0000\u00a5\u00a6\u0001\u0000\u0000\u0000\u00a6\u00a7\u0001\u0000"+
-		"\u0000\u0000\u00a7\u00a8\u0005\u0002\u0000\u0000\u00a8\u00a9\u0003\u0012"+
-		"\t\u0000\u00a9\u000f\u0001\u0000\u0000\u0000\u00aa\u00ae\u0005\t\u0000"+
-		"\u0000\u00ab\u00ad\u0003\u0004\u0002\u0000\u00ac\u00ab\u0001\u0000\u0000"+
-		"\u0000\u00ad\u00b0\u0001\u0000\u0000\u0000\u00ae\u00ac\u0001\u0000\u0000"+
-		"\u0000\u00ae\u00af\u0001\u0000\u0000\u0000\u00af\u00b1\u0001\u0000\u0000"+
-		"\u0000\u00b0\u00ae\u0001\u0000\u0000\u0000\u00b1\u00b3\u0005\u0007\u0000"+
-		"\u0000\u00b2\u00b4\u0005\u0001\u0000\u0000\u00b3\u00b2\u0001\u0000\u0000"+
-		"\u0000\u00b3\u00b4\u0001\u0000\u0000\u0000\u00b4\u00b5\u0001\u0000\u0000"+
-		"\u0000\u00b5\u00b6\u0005\u0002\u0000\u0000\u00b6\u00b7\u0003\u0012\t\u0000"+
-		"\u00b7\u0011\u0001\u0000\u0000\u0000\u00b8\u00b9\u0005\u0004\u0000\u0000"+
-		"\u00b9\u00c1\u0003\b\u0004\u0000\u00ba\u00bc\u0003\u0002\u0001\u0000\u00bb"+
-		"\u00ba\u0001\u0000\u0000\u0000\u00bc\u00bd\u0001\u0000\u0000\u0000\u00bd"+
-		"\u00bb\u0001\u0000\u0000\u0000\u00bd\u00be\u0001\u0000\u0000\u0000\u00be"+
-		"\u00bf\u0001\u0000\u0000\u0000\u00bf\u00c0\u0003\u0012\t\u0000\u00c0\u00c2"+
-		"\u0001\u0000\u0000\u0000\u00c1\u00bb\u0001\u0000\u0000\u0000\u00c1\u00c2"+
-		"\u0001\u0000\u0000\u0000\u00c2\u00cf\u0001\u0000\u0000\u0000\u00c3\u00c4"+
-		"\u0005\u0004\u0000\u0000\u00c4\u00cc\u0003\n\u0005\u0000\u00c5\u00c7\u0003"+
-		"\u0002\u0001\u0000\u00c6\u00c5\u0001\u0000\u0000\u0000\u00c7\u00c8\u0001"+
-		"\u0000\u0000\u0000\u00c8\u00c6\u0001\u0000\u0000\u0000\u00c8\u00c9\u0001"+
-		"\u0000\u0000\u0000\u00c9\u00ca\u0001\u0000\u0000\u0000\u00ca\u00cb\u0003"+
-		"\u0012\t\u0000\u00cb\u00cd\u0001\u0000\u0000\u0000\u00cc\u00c6\u0001\u0000"+
-		"\u0000\u0000\u00cc\u00cd\u0001\u0000\u0000\u0000\u00cd\u00cf\u0001\u0000"+
-		"\u0000\u0000\u00ce\u00b8\u0001\u0000\u0000\u0000\u00ce\u00c3\u0001\u0000"+
-		"\u0000\u0000\u00cf\u0013\u0001\u0000\u0000\u0000\u00d0\u00d7\u0005\u001f"+
-		"\u0000\u0000\u00d1\u00d7\u0005 \u0000\u0000\u00d2\u00d7\u0003\u001a\r"+
-		"\u0000\u00d3\u00d7\u0005!\u0000\u0000\u00d4\u00d7\u0003 \u0010\u0000\u00d5"+
-		"\u00d7\u0005\"\u0000\u0000\u00d6\u00d0\u0001\u0000\u0000\u0000\u00d6\u00d1"+
-		"\u0001\u0000\u0000\u0000\u00d6\u00d2\u0001\u0000\u0000\u0000\u00d6\u00d3"+
-		"\u0001\u0000\u0000\u0000\u00d6\u00d4\u0001\u0000\u0000\u0000\u00d6\u00d5"+
-		"\u0001\u0000\u0000\u0000\u00d7\u0015\u0001\u0000\u0000\u0000\u00d8\u00da"+
-		"\u0005\n\u0000\u0000\u00d9\u00d8\u0001\u0000\u0000\u0000\u00d9\u00da\u0001"+
-		"\u0000\u0000\u0000\u00da\u00dc\u0001\u0000\u0000\u0000\u00db\u00dd\u0005"+
-		"\u000b\u0000\u0000\u00dc\u00db\u0001\u0000\u0000\u0000\u00dc\u00dd\u0001"+
-		"\u0000\u0000\u0000\u00dd\u00e1\u0001\u0000\u0000\u0000\u00de\u00e0\u0003"+
-		"\u0004\u0002\u0000\u00df\u00de\u0001\u0000\u0000\u0000\u00e0\u00e3\u0001"+
-		"\u0000\u0000\u0000\u00e1\u00df\u0001\u0000\u0000\u0000\u00e1\u00e2\u0001"+
-		"\u0000\u0000\u0000\u00e2\u00e4\u0001\u0000\u0000\u0000\u00e3\u00e1\u0001"+
-		"\u0000\u0000\u0000\u00e4\u00e8\u0003\u0014\n\u0000\u00e5\u00e7\u0003\u0004"+
-		"\u0002\u0000\u00e6\u00e5\u0001\u0000\u0000\u0000\u00e7\u00ea\u0001\u0000"+
-		"\u0000\u0000\u00e8\u00e6\u0001\u0000\u0000\u0000\u00e8\u00e9\u0001\u0000"+
-		"\u0000\u0000\u00e9\u00f4\u0001\u0000\u0000\u0000\u00ea\u00e8\u0001\u0000"+
-		"\u0000\u0000\u00eb\u00ef\u0003\u001e\u000f\u0000\u00ec\u00ee\u0003\u0004"+
-		"\u0002\u0000\u00ed\u00ec\u0001\u0000\u0000\u0000\u00ee\u00f1\u0001\u0000"+
-		"\u0000\u0000\u00ef\u00ed\u0001\u0000\u0000\u0000\u00ef\u00f0\u0001\u0000"+
-		"\u0000\u0000\u00f0\u00f2\u0001\u0000\u0000\u0000\u00f1\u00ef\u0001\u0000"+
-		"\u0000\u0000\u00f2\u00f3\u0003\u0014\n\u0000\u00f3\u00f5\u0001\u0000\u0000"+
-		"\u0000\u00f4\u00eb\u0001\u0000\u0000\u0000\u00f4\u00f5\u0001\u0000\u0000"+
-		"\u0000\u00f5\u00f7\u0001\u0000\u0000\u0000\u00f6\u00f8\u0005\f\u0000\u0000"+
-		"\u00f7\u00f6\u0001\u0000\u0000\u0000\u00f7\u00f8\u0001\u0000\u0000\u0000"+
-		"\u00f8\u00fc\u0001\u0000\u0000\u0000\u00f9\u00fb\u0003\u0004\u0002\u0000"+
-		"\u00fa\u00f9\u0001\u0000\u0000\u0000\u00fb\u00fe\u0001\u0000\u0000\u0000"+
-		"\u00fc\u00fa\u0001\u0000\u0000\u0000\u00fc\u00fd\u0001\u0000\u0000\u0000"+
-		"\u00fd\u0107\u0001\u0000\u0000\u0000\u00fe\u00fc\u0001\u0000\u0000\u0000"+
-		"\u00ff\u0103\u0007\u0001\u0000\u0000\u0100\u0102\u0003\u0004\u0002\u0000"+
-		"\u0101\u0100\u0001\u0000\u0000\u0000\u0102\u0105\u0001\u0000\u0000\u0000"+
-		"\u0103\u0101\u0001\u0000\u0000\u0000\u0103\u0104\u0001\u0000\u0000\u0000"+
-		"\u0104\u0106\u0001\u0000\u0000\u0000\u0105\u0103\u0001\u0000\u0000\u0000"+
-		"\u0106\u0108\u0003\u0016\u000b\u0000\u0107\u00ff\u0001\u0000\u0000\u0000"+
-		"\u0107\u0108\u0001\u0000\u0000\u0000\u0108\u0017\u0001\u0000\u0000\u0000"+
-		"\u0109\u011b\u0003\u001a\r\u0000\u010a\u010c\u0003\u0004\u0002\u0000\u010b"+
-		"\u010a\u0001\u0000\u0000\u0000\u010c\u010f\u0001\u0000\u0000\u0000\u010d"+
-		"\u010b\u0001\u0000\u0000\u0000\u010d\u010e\u0001\u0000\u0000\u0000\u010e"+
-		"\u0110\u0001\u0000\u0000\u0000\u010f\u010d\u0001\u0000\u0000\u0000\u0110"+
-		"\u0114\u0003\u001c\u000e\u0000\u0111\u0113\u0003\u0004\u0002\u0000\u0112"+
-		"\u0111\u0001\u0000\u0000\u0000\u0113\u0116\u0001\u0000\u0000\u0000\u0114"+
-		"\u0112\u0001\u0000\u0000\u0000\u0114\u0115\u0001\u0000\u0000\u0000\u0115"+
-		"\u0117\u0001\u0000\u0000\u0000\u0116\u0114\u0001\u0000\u0000\u0000\u0117"+
-		"\u0118\u0003\u001a\r\u0000\u0118\u011a\u0001\u0000\u0000\u0000\u0119\u010d"+
-		"\u0001\u0000\u0000\u0000\u011a\u011d\u0001\u0000\u0000\u0000\u011b\u0119"+
-		"\u0001\u0000\u0000\u0000\u011b\u011c\u0001\u0000\u0000\u0000\u011c\u0019"+
-		"\u0001\u0000\u0000\u0000\u011d\u011b\u0001\u0000\u0000\u0000\u011e\u0120"+
-		"\u0007\u0002\u0000\u0000\u011f\u011e\u0001\u0000\u0000\u0000\u011f\u0120"+
-		"\u0001\u0000\u0000\u0000\u0120\u0121\u0001\u0000\u0000\u0000\u0121\u0124"+
-		"\u0007\u0003\u0000\u0000\u0122\u0124\u0005\u001f\u0000\u0000\u0123\u011f"+
-		"\u0001\u0000\u0000\u0000\u0123\u0122\u0001\u0000\u0000\u0000\u0124\u001b"+
-		"\u0001\u0000\u0000\u0000\u0125\u0126\u0007\u0004\u0000\u0000\u0126\u001d"+
-		"\u0001\u0000\u0000\u0000\u0127\u0128\u0007\u0005\u0000\u0000\u0128\u001f"+
-		"\u0001\u0000\u0000\u0000\u0129\u012d\u0005\u001a\u0000\u0000\u012a\u012c"+
-		"\u0003\u0004\u0002\u0000\u012b\u012a\u0001\u0000\u0000\u0000\u012c\u012f"+
-		"\u0001\u0000\u0000\u0000\u012d\u012b\u0001\u0000\u0000\u0000\u012d\u012e"+
-		"\u0001\u0000\u0000\u0000\u012e\u0130\u0001\u0000\u0000\u0000\u012f\u012d"+
-		"\u0001\u0000\u0000\u0000\u0130\u0155\u0005\u001b\u0000\u0000\u0131\u0135"+
-		"\u0005\u001a\u0000\u0000\u0132\u0134\u0003\u0004\u0002\u0000\u0133\u0132"+
-		"\u0001\u0000\u0000\u0000\u0134\u0137\u0001\u0000\u0000\u0000\u0135\u0133"+
-		"\u0001\u0000\u0000\u0000\u0135\u0136\u0001\u0000\u0000\u0000\u0136\u0138"+
-		"\u0001\u0000\u0000\u0000\u0137\u0135\u0001\u0000\u0000\u0000\u0138\u013c"+
-		"\u0003\u0014\n\u0000\u0139\u013b\u0003\u0004\u0002\u0000\u013a\u0139\u0001"+
-		"\u0000\u0000\u0000\u013b\u013e\u0001\u0000\u0000\u0000\u013c\u013a\u0001"+
-		"\u0000\u0000\u0000\u013c\u013d\u0001\u0000\u0000\u0000\u013d\u014f\u0001"+
-		"\u0000\u0000\u0000\u013e\u013c\u0001\u0000\u0000\u0000\u013f\u0143\u0005"+
-		"\u001c\u0000\u0000\u0140\u0142\u0003\u0004\u0002\u0000\u0141\u0140\u0001"+
-		"\u0000\u0000\u0000\u0142\u0145\u0001\u0000\u0000\u0000\u0143\u0141\u0001"+
-		"\u0000\u0000\u0000\u0143\u0144\u0001\u0000\u0000\u0000\u0144\u0146\u0001"+
-		"\u0000\u0000\u0000\u0145\u0143\u0001\u0000\u0000\u0000\u0146\u014a\u0003"+
-		"\u0014\n\u0000\u0147\u0149\u0003\u0004\u0002\u0000\u0148\u0147\u0001\u0000"+
-		"\u0000\u0000\u0149\u014c\u0001\u0000\u0000\u0000\u014a\u0148\u0001\u0000"+
-		"\u0000\u0000\u014a\u014b\u0001\u0000\u0000\u0000\u014b\u014e\u0001\u0000"+
-		"\u0000\u0000\u014c\u014a\u0001\u0000\u0000\u0000\u014d\u013f\u0001\u0000"+
-		"\u0000\u0000\u014e\u0151\u0001\u0000\u0000\u0000\u014f\u014d\u0001\u0000"+
-		"\u0000\u0000\u014f\u0150\u0001\u0000\u0000\u0000\u0150\u0152\u0001\u0000"+
-		"\u0000\u0000\u0151\u014f\u0001\u0000\u0000\u0000\u0152\u0153\u0005\u001b"+
-		"\u0000\u0000\u0153\u0155\u0001\u0000\u0000\u0000\u0154\u0129\u0001\u0000"+
-		"\u0000\u0000\u0154\u0131\u0001\u0000\u0000\u0000\u0155!\u0001\u0000\u0000"+
-		"\u00004%.2;@DJQV\\djpw|\u0083\u0089\u008f\u0093\u0099\u00a0\u00a5\u00ae"+
-		"\u00b3\u00bd\u00c1\u00c8\u00cc\u00ce\u00d6\u00d9\u00dc\u00e1\u00e8\u00ef"+
-		"\u00f4\u00f7\u00fc\u0103\u0107\u010d\u0114\u011b\u011f\u0123\u012d\u0135"+
-		"\u013c\u0143\u014a\u014f\u0154";
+		"\u0002\u0010\u0007\u0010\u0001\u0000\u0001\u0000\u0005\u0000%\b\u0000"+
+		"\n\u0000\f\u0000(\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001"+
+		"\u0003\u0001.\b\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
+		"\u0001\u0001\u0003\u00015\b\u0001\u0001\u0002\u0001\u0002\u0001\u0002"+
+		"\u0001\u0002\u0003\u0002;\b\u0002\u0001\u0003\u0001\u0003\u0001\u0003"+
+		"\u0001\u0003\u0001\u0003\u0001\u0003\u0003\u0003C\b\u0003\u0001\u0004"+
+		"\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0004\u0004"+
+		"K\b\u0004\u000b\u0004\f\u0004L\u0001\u0004\u0001\u0004\u0005\u0004Q\b"+
+		"\u0004\n\u0004\f\u0004T\t\u0004\u0001\u0004\u0003\u0004W\b\u0004\u0001"+
+		"\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0005\u0004"+
+		"\u0005_\b\u0005\u000b\u0005\f\u0005`\u0001\u0005\u0001\u0005\u0001\u0006"+
+		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0004\u0006j\b\u0006"+
+		"\u000b\u0006\f\u0006k\u0001\u0006\u0001\u0006\u0001\u0007\u0001\u0007"+
+		"\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0004\u0007v\b\u0007"+
+		"\u000b\u0007\f\u0007w\u0001\u0007\u0001\u0007\u0001\b\u0001\b\u0001\b"+
+		"\u0001\b\u0001\b\u0003\b\u0081\b\b\u0001\b\u0001\b\u0001\b\u0001\b\u0004"+
+		"\b\u0087\b\b\u000b\b\f\b\u0088\u0001\b\u0001\b\u0001\t\u0001\t\u0001\t"+
+		"\u0003\t\u0090\b\t\u0001\t\u0003\t\u0093\b\t\u0001\t\u0001\t\u0003\t\u0097"+
+		"\b\t\u0001\t\u0001\t\u0001\t\u0003\t\u009c\b\t\u0003\t\u009e\b\t\u0001"+
+		"\t\u0001\t\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u0003\n\u00a8"+
+		"\b\n\u0001\u000b\u0003\u000b\u00ab\b\u000b\u0001\u000b\u0003\u000b\u00ae"+
+		"\b\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0003\u000b\u00b4"+
+		"\b\u000b\u0001\u000b\u0003\u000b\u00b7\b\u000b\u0001\u000b\u0001\u000b"+
+		"\u0003\u000b\u00bb\b\u000b\u0001\f\u0001\f\u0001\f\u0001\f\u0005\f\u00c1"+
+		"\b\f\n\f\f\f\u00c4\t\f\u0001\r\u0003\r\u00c7\b\r\u0001\r\u0001\r\u0003"+
+		"\r\u00cb\b\r\u0001\u000e\u0001\u000e\u0001\u000f\u0001\u000f\u0001\u0010"+
+		"\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0010\u0005\u0010"+
+		"\u00d7\b\u0010\n\u0010\f\u0010\u00da\t\u0010\u0001\u0010\u0001\u0010\u0003"+
+		"\u0010\u00de\b\u0010\u0001\u0010\u0000\u0000\u0011\u0000\u0002\u0004\u0006"+
+		"\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e \u0000\u0006"+
+		"\u0001\u0001\u001d\u001d\u0001\u0000\u000e\u000f\u0001\u0000\u0010\u0011"+
+		"\u0001\u0000\u001e\u001f\u0001\u0000\u0010\u0014\u0001\u0000\u0015\u001a"+
+		"\u00f3\u0000&\u0001\u0000\u0000\u0000\u00024\u0001\u0000\u0000\u0000\u0004"+
+		"6\u0001\u0000\u0000\u0000\u0006<\u0001\u0000\u0000\u0000\bD\u0001\u0000"+
+		"\u0000\u0000\nX\u0001\u0000\u0000\u0000\fd\u0001\u0000\u0000\u0000\u000e"+
+		"o\u0001\u0000\u0000\u0000\u0010{\u0001\u0000\u0000\u0000\u0012\u008c\u0001"+
+		"\u0000\u0000\u0000\u0014\u00a7\u0001\u0000\u0000\u0000\u0016\u00aa\u0001"+
+		"\u0000\u0000\u0000\u0018\u00bc\u0001\u0000\u0000\u0000\u001a\u00ca\u0001"+
+		"\u0000\u0000\u0000\u001c\u00cc\u0001\u0000\u0000\u0000\u001e\u00ce\u0001"+
+		"\u0000\u0000\u0000 \u00dd\u0001\u0000\u0000\u0000\"%\u0005\u001d\u0000"+
+		"\u0000#%\u0003\u0002\u0001\u0000$\"\u0001\u0000\u0000\u0000$#\u0001\u0000"+
+		"\u0000\u0000%(\u0001\u0000\u0000\u0000&$\u0001\u0000\u0000\u0000&\'\u0001"+
+		"\u0000\u0000\u0000\')\u0001\u0000\u0000\u0000(&\u0001\u0000\u0000\u0000"+
+		")*\u0005\u0000\u0000\u0001*\u0001\u0001\u0000\u0000\u0000+.\u0003\u0004"+
+		"\u0002\u0000,.\u0003\u0006\u0003\u0000-+\u0001\u0000\u0000\u0000-,\u0001"+
+		"\u0000\u0000\u0000./\u0001\u0000\u0000\u0000/0\u0007\u0000\u0000\u0000"+
+		"05\u0001\u0000\u0000\u000015\u0003\b\u0004\u000025\u0003\u000e\u0007\u0000"+
+		"35\u0003\u0010\b\u00004-\u0001\u0000\u0000\u000041\u0001\u0000\u0000\u0000"+
+		"42\u0001\u0000\u0000\u000043\u0001\u0000\u0000\u00005\u0003\u0001\u0000"+
+		"\u0000\u000067\u0005!\u0000\u00007:\u0005\u0001\u0000\u00008;\u0003\u0018"+
+		"\f\u00009;\u0003\u0014\n\u0000:8\u0001\u0000\u0000\u0000:9\u0001\u0000"+
+		"\u0000\u0000;\u0005\u0001\u0000\u0000\u0000<=\u0005!\u0000\u0000=>\u0003"+
+		"\u001c\u000e\u0000>B\u0005\u0001\u0000\u0000?C\u0003\u001a\r\u0000@C\u0005"+
+		"!\u0000\u0000AC\u0003\u0018\f\u0000B?\u0001\u0000\u0000\u0000B@\u0001"+
+		"\u0000\u0000\u0000BA\u0001\u0000\u0000\u0000C\u0007\u0001\u0000\u0000"+
+		"\u0000DE\u0005\u0002\u0000\u0000EF\u0003\u0016\u000b\u0000FG\u0005\u0003"+
+		"\u0000\u0000GH\u0005\u001d\u0000\u0000HJ\u0005&\u0000\u0000IK\u0003\u0002"+
+		"\u0001\u0000JI\u0001\u0000\u0000\u0000KL\u0001\u0000\u0000\u0000LJ\u0001"+
+		"\u0000\u0000\u0000LM\u0001\u0000\u0000\u0000MN\u0001\u0000\u0000\u0000"+
+		"NR\u0005\'\u0000\u0000OQ\u0003\n\u0005\u0000PO\u0001\u0000\u0000\u0000"+
+		"QT\u0001\u0000\u0000\u0000RP\u0001\u0000\u0000\u0000RS\u0001\u0000\u0000"+
+		"\u0000SV\u0001\u0000\u0000\u0000TR\u0001\u0000\u0000\u0000UW\u0003\f\u0006"+
+		"\u0000VU\u0001\u0000\u0000\u0000VW\u0001\u0000\u0000\u0000W\t\u0001\u0000"+
+		"\u0000\u0000XY\u0005\u0004\u0000\u0000YZ\u0003\u0016\u000b\u0000Z[\u0005"+
+		"\u0003\u0000\u0000[\\\u0005\u001d\u0000\u0000\\^\u0005&\u0000\u0000]_"+
+		"\u0003\u0002\u0001\u0000^]\u0001\u0000\u0000\u0000_`\u0001\u0000\u0000"+
+		"\u0000`^\u0001\u0000\u0000\u0000`a\u0001\u0000\u0000\u0000ab\u0001\u0000"+
+		"\u0000\u0000bc\u0005\'\u0000\u0000c\u000b\u0001\u0000\u0000\u0000de\u0005"+
+		"\u0005\u0000\u0000ef\u0005\u0003\u0000\u0000fg\u0005\u001d\u0000\u0000"+
+		"gi\u0005&\u0000\u0000hj\u0003\u0002\u0001\u0000ih\u0001\u0000\u0000\u0000"+
+		"jk\u0001\u0000\u0000\u0000ki\u0001\u0000\u0000\u0000kl\u0001\u0000\u0000"+
+		"\u0000lm\u0001\u0000\u0000\u0000mn\u0005\'\u0000\u0000n\r\u0001\u0000"+
+		"\u0000\u0000op\u0005\u0006\u0000\u0000pq\u0003\u0016\u000b\u0000qr\u0005"+
+		"\u0003\u0000\u0000rs\u0005\u001d\u0000\u0000su\u0005&\u0000\u0000tv\u0003"+
+		"\u0002\u0001\u0000ut\u0001\u0000\u0000\u0000vw\u0001\u0000\u0000\u0000"+
+		"wu\u0001\u0000\u0000\u0000wx\u0001\u0000\u0000\u0000xy\u0001\u0000\u0000"+
+		"\u0000yz\u0005\'\u0000\u0000z\u000f\u0001\u0000\u0000\u0000{|\u0005\u0007"+
+		"\u0000\u0000|}\u0005!\u0000\u0000}\u0080\u0005\b\u0000\u0000~\u0081\u0005"+
+		"!\u0000\u0000\u007f\u0081\u0003\u0012\t\u0000\u0080~\u0001\u0000\u0000"+
+		"\u0000\u0080\u007f\u0001\u0000\u0000\u0000\u0081\u0082\u0001\u0000\u0000"+
+		"\u0000\u0082\u0083\u0005\u0003\u0000\u0000\u0083\u0084\u0005\u001d\u0000"+
+		"\u0000\u0084\u0086\u0005&\u0000\u0000\u0085\u0087\u0003\u0002\u0001\u0000"+
+		"\u0086\u0085\u0001\u0000\u0000\u0000\u0087\u0088\u0001\u0000\u0000\u0000"+
+		"\u0088\u0086\u0001\u0000\u0000\u0000\u0088\u0089\u0001\u0000\u0000\u0000"+
+		"\u0089\u008a\u0001\u0000\u0000\u0000\u008a\u008b\u0005\'\u0000\u0000\u008b"+
+		"\u0011\u0001\u0000\u0000\u0000\u008c\u0092\u0005\t\u0000\u0000\u008d\u0090"+
+		"\u0003\u001a\r\u0000\u008e\u0090\u0005!\u0000\u0000\u008f\u008d\u0001"+
+		"\u0000\u0000\u0000\u008f\u008e\u0001\u0000\u0000\u0000\u0090\u0091\u0001"+
+		"\u0000\u0000\u0000\u0091\u0093\u0005\n\u0000\u0000\u0092\u008f\u0001\u0000"+
+		"\u0000\u0000\u0092\u0093\u0001\u0000\u0000\u0000\u0093\u0096\u0001\u0000"+
+		"\u0000\u0000\u0094\u0097\u0003\u001a\r\u0000\u0095\u0097\u0005!\u0000"+
+		"\u0000\u0096\u0094\u0001\u0000\u0000\u0000\u0096\u0095\u0001\u0000\u0000"+
+		"\u0000\u0097\u009d\u0001\u0000\u0000\u0000\u0098\u009b\u0005\n\u0000\u0000"+
+		"\u0099\u009c\u0003\u001a\r\u0000\u009a\u009c\u0005!\u0000\u0000\u009b"+
+		"\u0099\u0001\u0000\u0000\u0000\u009b\u009a\u0001\u0000\u0000\u0000\u009c"+
+		"\u009e\u0001\u0000\u0000\u0000\u009d\u0098\u0001\u0000\u0000\u0000\u009d"+
+		"\u009e\u0001\u0000\u0000\u0000\u009e\u009f\u0001\u0000\u0000\u0000\u009f"+
+		"\u00a0\u0005\u000b\u0000\u0000\u00a0\u0013\u0001\u0000\u0000\u0000\u00a1"+
+		"\u00a8\u0005!\u0000\u0000\u00a2\u00a8\u0005 \u0000\u0000\u00a3\u00a8\u0003"+
+		"\u001a\r\u0000\u00a4\u00a8\u0005\"\u0000\u0000\u00a5\u00a8\u0003 \u0010"+
+		"\u0000\u00a6\u00a8\u0005#\u0000\u0000\u00a7\u00a1\u0001\u0000\u0000\u0000"+
+		"\u00a7\u00a2\u0001\u0000\u0000\u0000\u00a7\u00a3\u0001\u0000\u0000\u0000"+
+		"\u00a7\u00a4\u0001\u0000\u0000\u0000\u00a7\u00a5\u0001\u0000\u0000\u0000"+
+		"\u00a7\u00a6\u0001\u0000\u0000\u0000\u00a8\u0015\u0001\u0000\u0000\u0000"+
+		"\u00a9\u00ab\u0005\f\u0000\u0000\u00aa\u00a9\u0001\u0000\u0000\u0000\u00aa"+
+		"\u00ab\u0001\u0000\u0000\u0000\u00ab\u00ad\u0001\u0000\u0000\u0000\u00ac"+
+		"\u00ae\u0005\r\u0000\u0000\u00ad\u00ac\u0001\u0000\u0000\u0000\u00ad\u00ae"+
+		"\u0001\u0000\u0000\u0000\u00ae\u00af\u0001\u0000\u0000\u0000\u00af\u00b3"+
+		"\u0003\u0014\n\u0000\u00b0\u00b1\u0003\u001e\u000f\u0000\u00b1\u00b2\u0003"+
+		"\u0014\n\u0000\u00b2\u00b4\u0001\u0000\u0000\u0000\u00b3\u00b0\u0001\u0000"+
+		"\u0000\u0000\u00b3\u00b4\u0001\u0000\u0000\u0000\u00b4\u00b6\u0001\u0000"+
+		"\u0000\u0000\u00b5\u00b7\u0005\u000b\u0000\u0000\u00b6\u00b5\u0001\u0000"+
+		"\u0000\u0000\u00b6\u00b7\u0001\u0000\u0000\u0000\u00b7\u00ba\u0001\u0000"+
+		"\u0000\u0000\u00b8\u00b9\u0007\u0001\u0000\u0000\u00b9\u00bb\u0003\u0016"+
+		"\u000b\u0000\u00ba\u00b8\u0001\u0000\u0000\u0000\u00ba\u00bb\u0001\u0000"+
+		"\u0000\u0000\u00bb\u0017\u0001\u0000\u0000\u0000\u00bc\u00c2\u0003\u001a"+
+		"\r\u0000\u00bd\u00be\u0003\u001c\u000e\u0000\u00be\u00bf\u0003\u001a\r"+
+		"\u0000\u00bf\u00c1\u0001\u0000\u0000\u0000\u00c0\u00bd\u0001\u0000\u0000"+
+		"\u0000\u00c1\u00c4\u0001\u0000\u0000\u0000\u00c2\u00c0\u0001\u0000\u0000"+
+		"\u0000\u00c2\u00c3\u0001\u0000\u0000\u0000\u00c3\u0019\u0001\u0000\u0000"+
+		"\u0000\u00c4\u00c2\u0001\u0000\u0000\u0000\u00c5\u00c7\u0007\u0002\u0000"+
+		"\u0000\u00c6\u00c5\u0001\u0000\u0000\u0000\u00c6\u00c7\u0001\u0000\u0000"+
+		"\u0000\u00c7\u00c8\u0001\u0000\u0000\u0000\u00c8\u00cb\u0007\u0003\u0000"+
+		"\u0000\u00c9\u00cb\u0005!\u0000\u0000\u00ca\u00c6\u0001\u0000\u0000\u0000"+
+		"\u00ca\u00c9\u0001\u0000\u0000\u0000\u00cb\u001b\u0001\u0000\u0000\u0000"+
+		"\u00cc\u00cd\u0007\u0004\u0000\u0000\u00cd\u001d\u0001\u0000\u0000\u0000"+
+		"\u00ce\u00cf\u0007\u0005\u0000\u0000\u00cf\u001f\u0001\u0000\u0000\u0000"+
+		"\u00d0\u00d1\u0005\u001b\u0000\u0000\u00d1\u00de\u0005\u001c\u0000\u0000"+
+		"\u00d2\u00d3\u0005\u001b\u0000\u0000\u00d3\u00d8\u0003\u0014\n\u0000\u00d4"+
+		"\u00d5\u0005\n\u0000\u0000\u00d5\u00d7\u0003\u0014\n\u0000\u00d6\u00d4"+
+		"\u0001\u0000\u0000\u0000\u00d7\u00da\u0001\u0000\u0000\u0000\u00d8\u00d6"+
+		"\u0001\u0000\u0000\u0000\u00d8\u00d9\u0001\u0000\u0000\u0000\u00d9\u00db"+
+		"\u0001\u0000\u0000\u0000\u00da\u00d8\u0001\u0000\u0000\u0000\u00db\u00dc"+
+		"\u0005\u001c\u0000\u0000\u00dc\u00de\u0001\u0000\u0000\u0000\u00dd\u00d0"+
+		"\u0001\u0000\u0000\u0000\u00dd\u00d2\u0001\u0000\u0000\u0000\u00de!\u0001"+
+		"\u0000\u0000\u0000\u001e$&-4:BLRV`kw\u0080\u0088\u008f\u0092\u0096\u009b"+
+		"\u009d\u00a7\u00aa\u00ad\u00b3\u00b6\u00ba\u00c2\u00c6\u00ca\u00d8\u00dd";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
