@@ -10,7 +10,7 @@ This project uses ANTLR (ANother Tool for Language Recognition) and Java to pars
 This team, SURF + Isaac, includes Charles Bacher, Isaac Dierker, Raquel Fellman, and Max Welge  
 <br>
 # Requirements  
-This project uses ANTLR and Java, both of which must be installed on any system that wishes to run it. The final grammar is defined in Python.g4 with Java code included within. ANTLR will generate a lexer and parser from the provided grammar in the form of java files, which can in turn be compiled and run on any input to test it against the grammar.  
+This project uses ANTLR and Java, both of which must be installed on any system that wishes to run it. The final grammar is defined in Python.g4 with embedded Java code included within to parse Python indentation complexities. ANTLR will generate a lexer and parser from the provided grammar in the form of java files, which can in turn be compiled and run on any input to test it against the grammar.  
 <br>
 # Dependencies  
 - A minimum of Java 11 (new versions preferred)  
