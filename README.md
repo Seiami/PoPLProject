@@ -2,7 +2,7 @@
 Fall 2026  
 <br>
  # Overview:  
-This project uses ANTLR (ANother Tool for Language Recognition) and Java to parse a basic version of Python code. The complete project is able to recognize simple assignment statements and operations, conditional statements and blocks (if/elif/else), loops (while/for), nested structures, and comments.  
+This project uses ANTLR (ANother Tool for Language Recognition) and Java to parse a basic version of Python code. The complete project is able to recognize simple assignment statements and operations, variable types and lists, conditional statements and blocks (if/elif/else), loops (while/for), nested structures, and comments.  
             &emsp;Arithmetic operators (+, -, *, /, %,)  
             &emsp;Assignment operators (=, +=, -=, *=, /=)  
 <br>
