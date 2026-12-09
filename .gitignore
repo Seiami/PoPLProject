@@ -1,0 +1,26 @@
+# ANTLR generated Java files
+Python3Lexer.java
+Python3Parser.java
+Python3Listener.java
+Python3BaseListener.java
+Python3Visitor.java
+Python3BaseVisitor.java
+
+# ANTLR generated metadata
+*.tokens
+*.interp
+
+# Compiled Java files
+*.class
+
+# ANTLR dependencies
+antlr-*-complete.jar
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE configuration
+.idea/
+.vscode/
+.vs/
