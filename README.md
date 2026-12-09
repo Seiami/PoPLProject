@@ -13,8 +13,8 @@ This team, SURF + Isaac, includes Charles Bacher, Isaac Dierker, Raquel Fellman,
 This project uses ANTLR and Java, both of which must be installed on any system that wishes to run it. The final grammar is defined in Python.g4 with embedded Java code included within to parse Python indentation complexities. ANTLR will generate a lexer and parser from the provided grammar in the form of java files, which can in turn be compiled and run on any input to test it against the grammar.  
 <br>
 # Dependencies  
-- A minimum of Java 11 (new versions preferred)  
-- ANTLR and ANTLR Java Runtime 4.13.2  
+- A minimum of Java 11 (new versions preferred). Type ```java -version``` in your terminal to confirm your Java installation and version.
+- ANTLR and ANTLR Java Runtime 4.13.2. You can run ```antlr4``` in your terminal to check that ANTLR is installed and working.
 <br>
 
 # How to Run the Parser   
