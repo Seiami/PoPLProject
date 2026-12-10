@@ -1,6 +1,6 @@
 grammar Python3;
 
-tokens { Indent, Dedent }
+tokens { INDENT, DEDENT }
 
 @lexer::members {
   // A queue where extra tokens are pushed on (see the NEWLINE lexer rule).
@@ -29,7 +29,7 @@ tokens { Indent, Dedent }
       }
 
       // First emit an extra line break that serves as the end of the statement.
-      this.emit(commonToken(NEWLINE, "\n"));
+      this.emit(commonToken(Python3Parser.NEWLINE, "\n"));
 
       // Now emit as much DEDENT tokens as needed.
       while (!indents.isEmpty()) {
@@ -38,7 +38,7 @@ tokens { Indent, Dedent }
       }
 
       // Put the EOF back on the token stream.
-      this.emit(commonToken(EOF, "<EOF>"));
+      this.emit(commonToken(Python3Parser.EOF, "<EOF>"));
     }
 
     Token next = super.nextToken();
@@ -52,7 +52,7 @@ tokens { Indent, Dedent }
   }
 
   private Token createDedent() {
-    CommonToken dedent = commonToken(Python3Parser.Dedent, "");
+    CommonToken dedent = commonToken(Python3Parser.DEDENT, "");
     dedent.setLine(this.lastToken.getLine());
     return dedent;
   }
@@ -79,7 +79,7 @@ tokens { Indent, Dedent }
           count += 8 - (count % 8);
           break;
         default:
-          // A normal char.
+          // A normal space char.
           count++;
       }
     }
@@ -115,7 +115,7 @@ NEWLINE
        }
        else if (indent > previous) {
          indents.push(indent);
-         emit(commonToken(Python3Parser.Indent, spaces));
+         emit(commonToken(Python3Parser.INDENT, spaces));
        }
        else {
          // Possibly emit more than 1 DEDENT token.
@@ -148,22 +148,22 @@ var_operation:
     ;
 
 if_statement:
-    'if'  equality  ':' NEWLINE Indent statement+ Dedent
+    'if'  equality  ':' NEWLINE INDENT statement+ DEDENT
     elif_statement*
     else_statement?
     ;
 
 elif_statement:
-    'elif'  equality  ':' NEWLINE Indent statement+ Dedent;
+    'elif'  equality  ':' NEWLINE INDENT statement+ DEDENT;
 
 else_statement:
-    'else'  ':' NEWLINE Indent statement+ Dedent;
+    'else'  ':' NEWLINE INDENT statement+ DEDENT;
 
 while_statement:
-    'while'  equality  ':' NEWLINE Indent statement+ Dedent;
+    'while'  equality  ':' NEWLINE INDENT statement+ DEDENT;
 
 for_statement:
-    'for'  VARIABLE  'in' (VARIABLE | range_statement) ':' NEWLINE Indent statement+ Dedent;
+    'for'  VARIABLE  'in' (VARIABLE | range_statement) ':' NEWLINE INDENT statement+ DEDENT;
 
 range_statement:
     'range(' ( (number|VARIABLE)  ',')?  (number|VARIABLE)  (','  (number|VARIABLE) )? ')';
