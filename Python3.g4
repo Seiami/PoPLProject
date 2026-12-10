@@ -1,5 +1,7 @@
 grammar Python3;
 
+// For this project, we used the following StackOverflow article's Java code to help us detect indentation with our grammar. This covers lines 3-129 in Python3.g4 (everything before "start").  
+
 tokens { INDENT, DEDENT }
 
 @lexer::members {
